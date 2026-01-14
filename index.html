@@ -1,0 +1,70 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Page</title>
+  <style>
+    h1 { color: red; }
+    p { color: black; }
+  </style>
+</head>
+<body>
+  <h1>Welcome!</h1>
+  <p>This is a simple page.</p>
+</body>
+</html>
+````html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My web page</title>
+  <style>
+    h1 { color: red; font-size: 2em; }
+    p { color: black; font-size: 1em; }
+    a { color: violet; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to my web page</h1>
+  <p><b>This is a bold paragraph</b></p>
+  <p>Visit my <a href="https://google.com" target="_blank">Google</a>.</p>
+  <img src="https://facebook.com/myimage.jpg" alt="Image" />
+</body>
+</html>
+```
+
+This version fixes your CSS property names (`font-size` instead of `front size`), cleans HTML structure, and keeps everything simple.<h2>📢 User Testimonies</h2>
+    <div class="testimony-grid">
+      <div class="card">
+        <img src="https://i.pravatar.cc/100?img=1" alt="User 1">
+        <p><strong>Joy</strong><br>“This app made managing my profile easy!”</p>
+      </div>
+      <div class="card">
+        <img src="https://i.pravatar.cc/100?img=2" alt="User 2">
+        <p><strong>Mike</strong><br>“Simple and offline. No stress.”</p>
+      </div>
+      <div class="card">
+        <img src="https://i.pravatar.cc/100?img=3" alt="User 3">
+        <p><strong>Amina</strong><br>“Loved the security and design.”</p>
+      </div>
+      <div class="card">
+        <img src="https://i.pravatar.cc/100?img=4" alt="User 4">
+        <p><strong>Chris</strong><br>“Fast and private. Works offline!”</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const users = JSON.parse(localStorage.getItem('users') || '{}');
+    let currentUser = null;
+
+    function saveUsers() {
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+
+    function register() {
+      const u = regUser.value.trim(), p = regPass.value.trim();
+      if (!u || !p) return msg.textContent = "Fill all fields";
+      if (users[u]) return msg.textContent = "User exists!";
+      users[u] = { password: p, avatar: '' };
+      saveUsers();
